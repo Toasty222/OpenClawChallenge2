@@ -1,0 +1,5 @@
+- Edit .tscn scenes with redot_scene_action and .tres resources with redot_resource_action.
+- Edit existing .gd scripts with normal file tools, then use redot_code_intel to validate them. Redot’s create_file_res is intended for new files.
+- After redot_project_config:run, wait 3–5 seconds before capturing the screen or sending input.
+- Use redot_game_control:inspect_live to find nodes and click targets; use redot_project_config:output to check game logs.
+- Review the file diff after MCP edits, especially scene and resource changes.
