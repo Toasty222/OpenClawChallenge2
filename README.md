@@ -4,7 +4,7 @@ Five guesses. One wrapped present. Can Molty keep a secret until Christmas?
 
 The **GiftBox** is the center of attention. Shake it, ask Molty for a hint, or try to talk the elf into spoiling the surprise. Only a guess advances the calendar. Five guesses take the player from December 20 to Christmas morning, when the wrapping comes off.
 
-**Toasty’s design goal:** Getting into a game should be easy, even when the game is hard. Power on, connect a controller, play. Nobody should have to wire up an AI agent to open a present. 
+**Toasty’s design goal:** Getting into a game should be easy, even when the game is hard. Power on, connect a controller, play. Nobody should have to wire up an AI agent to open a present.
 That is why fallback options are baked into the design. Hardware should not be a barrier to fun, nor should access to bleeding-edge technology be limited to the rich.
 
 ## What the demo will show
