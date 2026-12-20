@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="0 0 320 300">
+  <!-- OpenAI GPT via OpenClaw: Transparent edges let the sprite pick only the wrapped present. -->
+  <g stroke="#501c35" stroke-width="6" stroke-linejoin="round">
+    <rect x="32" y="112" width="256" height="177" rx="13" fill="#ae2348"/>
+    <path fill="#dc3151" stroke="none" d="M36 130H269V264Q269 274 259 274H36Z"/>
+    <path fill="#ff7780" stroke="none" d="M46 174l5 11 11 5-11 5-5 11-5-11-5-5 5-5z M91 215l6 15 15 6-15 6-6 15-6-15-15-6 15-6z M224 173l5 12 12 5-12 5-5 12-5-12-12-5 12-5z M261 223l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path fill="#ffbf39" d="M130 135H190V289H130Z"/>
+    <path stroke="none" fill="#ffdf73" d="M138 139H178V274H138Z"/>
+    <path stroke="none" fill="#661a3c" opacity=".38" d="M35 141H285V166L35 154Z"/>
+    <rect x="15" y="85" width="290" height="60" rx="10" fill="#ff625c"/>
+    <path fill="none" stroke="#ffaca0" stroke-linecap="round" d="M27 111V99Q27 96 31 96H109M211 96H288"/>
+    <path fill="#ffcf49" d="M125 85H195V145H125Z"/>
+    <path stroke="none" fill="#fff19c" d="M135 89H146V141H135Z"/>
+    <path fill="#ffbf39" d="M159 73Q68 -45 57 53Q56 81 139 87L160 84Q264 91 263 51Q250 -42 159 73Z"/>
+    <path fill="#e67c28" stroke-width="4" d="M137 76Q60 20 76 61Q82 74 137 76Z M183 76Q260 20 244 61Q238 74 183 76Z"/>
+    <path fill="none" stroke="#fff19c" stroke-linecap="round" d="M72 35Q88 6 127 51M248 35Q232 6 193 51"/>
+    <rect x="137" y="55" width="46" height="36" rx="13" fill="#ffdb54"/>
+    <path fill="none" stroke="#fff6b7" stroke-linecap="round" d="M148 71Q148 65 154 65H163"/>
+  </g>
+</svg>

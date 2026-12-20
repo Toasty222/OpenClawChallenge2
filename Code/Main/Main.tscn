@@ -4,3 +4,5 @@
 
 [node name="Main" type="Node"]
 script = ExtResource("1_lxy7q")
+
+[node name="GiftSpace" type="Node2D" parent="."]
