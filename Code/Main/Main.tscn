@@ -1,8 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://dx7kyjf8vjxvr"]
+[gd_scene load_steps=3 format=3 uid="uid://dx7kyjf8vjxvr"]
 
 [ext_resource type="Script" uid="uid://b6gj4ca07sj83" path="res://Main/Main.gd" id="1_lxy7q"]
+[ext_resource type="PackedScene" path="res://UI/Calendar/Calendar.tscn" id="2_83ytx"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_lxy7q")
 
 [node name="GiftSpace" type="Node2D" parent="."]
+
+[node name="Calendar" parent="." instance=ExtResource("2_83ytx")]
