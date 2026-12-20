@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcn3b8q4ngjao"]
+
+[ext_resource type="Script" path="res://UI/Dialogue/Dialogue.gd" id="1_3i2tj"]
+
+[node name="Dialogue" type="PanelContainer"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -304.0
+offset_right = 320.0
+offset_bottom = -24.0
+script = ExtResource("1_3i2tj")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Conversation" type="RichTextLabel" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 18
+scroll_following = true
+
+[node name="PlayerInput" type="LineEdit" parent="VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+placeholder_text = "Type a guess or message. Press Enter to chat."
+keep_editing_on_text_submit = true
+
+[node name="Actions" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Guess" type="Button" parent="VBox/Actions"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Guess"
+
+[node name="Chat" type="Button" parent="VBox/Actions"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Chat"
+
+[node name="Hint" type="Button" parent="VBox/Actions"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Hint"
