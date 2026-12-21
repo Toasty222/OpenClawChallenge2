@@ -15,6 +15,7 @@ func _ready() -> void:
 	_spawn_gift_box()
 	add_child(game)
 	dialogue.guess_submitted.connect(_submit_guess)
+	dialogue.hint_requested.connect(_show_hint)
 	# OpenAI GPT via OpenClaw: Finish processing the click before replacing Main.
 	dialogue.restart_requested.connect(_restart_round, CONNECT_DEFERRED)
 	game.christmas_reached.connect(_on_christmas_reached)
@@ -32,6 +33,15 @@ func _spawn_gift_box() -> void:
 func _submit_guess(guess: String) -> void:
 	game.submit_guess(guess)
 	_refresh_calendar()
+
+
+# OpenAI GPT via OpenClaw: Pass only the approved clue to Dialogue, never the gift resource.
+func _show_hint() -> void:
+	var hint: String = game.take_hint()
+	if not hint.is_empty():
+		dialogue.display_message("Hint", hint)
+	if not game.has_hint():
+		dialogue.disable_hints()
 
 
 func _refresh_calendar() -> void:

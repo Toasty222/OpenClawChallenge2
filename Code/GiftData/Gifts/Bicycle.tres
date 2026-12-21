@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GiftData" load_steps=2 format=3 uid="uid://njht25uxtfx8"]
+
+[ext_resource type="Script" uid="uid://dd2vfjkovshde" path="res://GiftData/GiftData.gd" id="1_6anl8"]
+
+[resource]
+script = ExtResource("1_6anl8")
+gift_name = "Bicycle"
+approved_hints = ["I can take you farther than you might walk.", "I wobble when you go too slowly.", "Push my pedals to set two wheels spinning."]

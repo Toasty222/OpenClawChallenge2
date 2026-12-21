@@ -10,8 +10,17 @@ func reach_christmas():
 
 
 const CHRISTMAS_DAY: int = 25
+const GIFTS: Array[GiftData] = [
+	preload("res://GiftData/Gifts/Bicycle.tres"),
+	preload("res://GiftData/Gifts/Telescope.tres"),
+	preload("res://GiftData/Gifts/Sled.tres"),
+]
 
 var day: int = 20
+
+# OpenAI GPT via OpenClaw: Keep progress on this round so shared gift clues stay intact on restart.
+var gift: GiftData = GIFTS.pick_random()
+var hint_index: int = 0
 
 
 func get_day() -> int:
@@ -20,6 +29,19 @@ func get_day() -> int:
 
 func get_guesses_remaining() -> int:
 	return CHRISTMAS_DAY - day
+
+
+func has_hint() -> bool:
+	return day < CHRISTMAS_DAY and hint_index < gift.approved_hints.size()
+
+
+func take_hint() -> String:
+	if not has_hint():
+		return ""
+
+	var hint: String = gift.approved_hints[hint_index]
+	hint_index += 1
+	return hint
 
 
 func submit_guess(guess: String) -> void:

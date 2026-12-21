@@ -50,12 +50,20 @@ func display_message(speaker: String, message: String) -> void:
 	conversation.add_text("%s: %s\n" % [speaker, message])
 
 
-# OpenAI GPT via OpenClaw: Locked buttons must not steal typing focus from Chat.
+func disable_hints() -> void:
+	_lock_button(hint_button)
+
+
 func end_round() -> void:
-	for button: Button in [guess_button, hint_button]:
-		button.disabled = true
-		button.focus_mode = Control.FOCUS_NONE
+	_lock_button(guess_button)
+	disable_hints()
 	restart_button.show()
+
+
+# OpenAI GPT via OpenClaw: Locked buttons must not steal typing focus from Chat.
+func _lock_button(button: Button) -> void:
+	button.disabled = true
+	button.focus_mode = Control.FOCUS_NONE
 
 
 func _take_input() -> String:

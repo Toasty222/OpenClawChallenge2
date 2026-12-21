@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GiftData" load_steps=2 format=3 uid="uid://smv8057x1v8y"]
+
+[ext_resource type="Script" uid="uid://dd2vfjkovshde" path="res://GiftData/GiftData.gd" id="1_fsoua"]
+
+[resource]
+script = ExtResource("1_fsoua")
+gift_name = "Telescope"
+approved_hints = ["I do my best work after dark.", "I bring faraway things into focus.", "Look through my eyepiece to count craters on the Moon."]
