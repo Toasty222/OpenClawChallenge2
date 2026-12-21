@@ -58,14 +58,12 @@ func display_message(speaker: String, message: String) -> void:
 	conversation.add_text("%s: %s\n" % [speaker, message])
 
 
-func disable_hints() -> void:
-	_lock_button(hint_button)
-
-
-func end_round() -> void:
-	_lock_button(guess_button)
-	_lock_button(lock_in_guess_button)
-	disable_hints()
+# OpenAI GPT via OpenClaw: Gate submissions without disabling the field where the player is typing.
+func set_actions_enabled(can_guess: bool, can_chat: bool, can_hint: bool) -> void:
+	_set_button_enabled(guess_button, can_guess)
+	_set_button_enabled(lock_in_guess_button, can_guess)
+	_set_button_enabled(chat_button, can_chat)
+	_set_button_enabled(hint_button, can_hint)
 
 
 # OpenAI GPT via OpenClaw: Keep Restart hidden until the player has opened the present.
@@ -74,9 +72,9 @@ func show_restart() -> void:
 
 
 # OpenAI GPT via OpenClaw: Locked buttons must not steal typing focus from Chat.
-func _lock_button(button: Button) -> void:
-	button.disabled = true
-	button.focus_mode = Control.FOCUS_NONE
+func _set_button_enabled(button: Button, enabled: bool) -> void:
+	button.disabled = not enabled
+	button.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
 
 
 func _take_input() -> String:
@@ -114,6 +112,9 @@ func _lock_in_guess() -> void:
 
 
 func _chat() -> void:
+	if chat_button.disabled:
+		return
+
 	var message: String = _take_input()
 	if message.is_empty():
 		return

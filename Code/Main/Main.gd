@@ -1,6 +1,7 @@
 extends Node
 class_name Main
 
+# Toasty: Define the round phases so Main can coordinate player actions.
 enum State {
 	GUESSING = 0,
 	ANSWERING = 1,
@@ -9,6 +10,8 @@ enum State {
 
 const GIFT_BOX = preload("uid://dpq3lw5vghyyy")
 const GAME = preload("uid://b66n22ui7t121")
+
+var current_state: State = State.GUESSING
 
 @onready var gift_space: Node2D = $GiftSpace
 @onready var calendar: Calendar = $Calendar
@@ -27,8 +30,9 @@ func _ready() -> void:
 	# OpenAI GPT via OpenClaw: Finish processing the click before replacing Main.
 	dialogue.restart_requested.connect(_restart_round, CONNECT_DEFERRED)
 	game.christmas_reached.connect(_on_christmas_reached)
-	gift_box.open_requested.connect(game.reveal_gift)
+	gift_box.open_requested.connect(_open_gift)
 	game.gift_revealed.connect(_on_gift_revealed)
+	_refresh_actions()
 	_refresh_calendar()
 
 
@@ -39,24 +43,61 @@ func _spawn_gift_box() -> void:
 	gift_space.add_child(gift_box)
 
 
+# OpenAI GPT via OpenClaw: Set availability before Dialogue can consume a draft or log an action.
+func _refresh_actions() -> void:
+	var can_guess: bool = current_state == State.GUESSING
+	var can_chat: bool = current_state != State.ANSWERING
+	var can_hint: bool = can_guess and game.has_hint()
+
+	dialogue.set_actions_enabled(can_guess, can_chat, can_hint)
+
+
 func _submit_guess(guess: String) -> void:
+	if current_state != State.GUESSING:
+		return
+
 	game.submit_guess(guess)
 	_refresh_calendar()
 
 
 # OpenAI GPT via OpenClaw: Read the new date from Game even when a lock-in skips several days.
 func _lock_in_guess(guess: String) -> void:
+	if current_state != State.GUESSING:
+		return
+
 	game.lock_in_guess(guess)
 	_refresh_calendar()
 
 
 # OpenAI GPT via OpenClaw: Pass only the approved clue to Dialogue, never the gift resource.
 func _show_hint() -> void:
+	if not game.has_hint():
+		return
+	if not _start_answering():
+		return
+
 	var hint: String = game.take_hint()
 	if not hint.is_empty():
 		dialogue.display_message("Hint", hint)
-	if not game.has_hint():
-		dialogue.disable_hints()
+	_finish_answering()
+
+
+func _start_answering() -> bool:
+	if current_state != State.GUESSING:
+		return false
+
+	current_state = State.ANSWERING
+	_refresh_actions()
+	return true
+
+
+# OpenAI GPT via OpenClaw: A late reply must not reopen guessing after Christmas.
+func _finish_answering() -> void:
+	if current_state != State.ANSWERING:
+		return
+
+	current_state = State.GUESSING
+	_refresh_actions()
 
 
 func _refresh_calendar() -> void:
@@ -64,13 +105,27 @@ func _refresh_calendar() -> void:
 
 
 func _on_christmas_reached() -> void:
-	dialogue.end_round()
+	if current_state == State.CHRISTMAS or game.get_guesses_remaining() != 0:
+		return
+
+	current_state = State.CHRISTMAS
+	_refresh_actions()
 	gift_box.prepare_to_open()
 	dialogue.display_message("Game", "Merry Christmas! Click your present to open it.")
 
 
+func _open_gift() -> void:
+	if current_state != State.CHRISTMAS:
+		return
+
+	game.reveal_gift()
+
+
 # OpenAI GPT via OpenClaw: Show the original guess beside the canonical gift before offering Restart.
 func _on_gift_revealed(gift_name: String, guess: String, correct: bool) -> void:
+	if current_state != State.CHRISTMAS or not game.revealed:
+		return
+
 	gift_box.show_opened()
 	dialogue.display_message("Gift", gift_name)
 	dialogue.display_message("Final guess", guess)
@@ -79,6 +134,9 @@ func _on_gift_revealed(gift_name: String, guess: String, correct: bool) -> void:
 
 
 func _restart_round() -> void:
+	if current_state != State.CHRISTMAS or not game.revealed:
+		return
+
 	var error: Error = get_tree().reload_current_scene()
 	if error != OK:
 		push_error("Could not restart the round: %s" % error_string(error))
