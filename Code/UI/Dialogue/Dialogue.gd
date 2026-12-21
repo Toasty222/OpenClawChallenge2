@@ -7,6 +7,12 @@ func emit_guess_submitted(guess: String) -> void:
 	guess_submitted.emit(guess)
 
 
+signal guess_locked_in(guess: String)
+
+func emit_guess_locked_in(guess: String) -> void:
+	guess_locked_in.emit(guess)
+
+
 signal message_submitted(message: String)
 
 func emit_message_submitted(message: String) -> void:
@@ -31,6 +37,7 @@ func emit_restart_requested() -> void:
 @onready var conversation: RichTextLabel = $VBox/Conversation
 @onready var player_input: LineEdit = $VBox/PlayerInput
 @onready var guess_button: Button = $VBox/Actions/Guess
+@onready var lock_in_guess_button: Button = $VBox/Actions/LockInGuess
 @onready var chat_button: Button = $VBox/Actions/Chat
 @onready var hint_button: Button = $VBox/Actions/Hint
 @onready var restart_button: Button = $VBox/Actions/Restart
@@ -39,6 +46,7 @@ func emit_restart_requested() -> void:
 func _ready() -> void:
 	player_input.text_submitted.connect(_chat.unbind(1))
 	guess_button.pressed.connect(_guess)
+	lock_in_guess_button.pressed.connect(_lock_in_guess)
 	chat_button.pressed.connect(_chat)
 	hint_button.pressed.connect(_hint)
 	restart_button.pressed.connect(emit_restart_requested)
@@ -56,6 +64,7 @@ func disable_hints() -> void:
 
 func end_round() -> void:
 	_lock_button(guess_button)
+	_lock_button(lock_in_guess_button)
 	disable_hints()
 	restart_button.show()
 
@@ -85,6 +94,19 @@ func _guess() -> void:
 
 	display_message("You (guess)", guess)
 	emit_guess_submitted(guess)
+
+
+# OpenAI GPT via OpenClaw: Keep a deliberate lock-in distinct from a normal guess or Enter-to-chat.
+func _lock_in_guess() -> void:
+	if lock_in_guess_button.disabled:
+		return
+
+	var guess: String = _take_input()
+	if guess.is_empty():
+		return
+
+	display_message("You (locked guess)", guess)
+	emit_guess_locked_in(guess)
 
 
 func _chat() -> void:

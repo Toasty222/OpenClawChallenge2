@@ -15,6 +15,7 @@ func _ready() -> void:
 	_spawn_gift_box()
 	add_child(game)
 	dialogue.guess_submitted.connect(_submit_guess)
+	dialogue.guess_locked_in.connect(_lock_in_guess)
 	dialogue.hint_requested.connect(_show_hint)
 	# OpenAI GPT via OpenClaw: Finish processing the click before replacing Main.
 	dialogue.restart_requested.connect(_restart_round, CONNECT_DEFERRED)
@@ -32,6 +33,12 @@ func _spawn_gift_box() -> void:
 
 func _submit_guess(guess: String) -> void:
 	game.submit_guess(guess)
+	_refresh_calendar()
+
+
+# OpenAI GPT via OpenClaw: Read the new date from Game even when a lock-in skips several days.
+func _lock_in_guess(guess: String) -> void:
+	game.lock_in_guess(guess)
 	_refresh_calendar()
 
 

@@ -17,6 +17,7 @@ const GIFTS: Array[GiftData] = [
 ]
 
 var day: int = 20
+var final_guess: String = ""
 
 # OpenAI GPT via OpenClaw: Keep progress on this round so shared gift clues stay intact on restart.
 var gift: GiftData = GIFTS.pick_random()
@@ -48,13 +49,31 @@ func take_hint() -> String:
 
 
 func submit_guess(guess: String) -> void:
-	if day >= CHRISTMAS_DAY or guess.strip_edges().is_empty():
+	var last_guess: bool = get_guesses_remaining() == 1
+	_accept_guess(guess, last_guess)
+
+
+func lock_in_guess(guess: String) -> void:
+	_accept_guess(guess, true)
+
+
+func _accept_guess(guess: String, is_final: bool) -> void:
+	if day >= CHRISTMAS_DAY:
 		return
 
-	increment_day()
+	var answer: String = guess.strip_edges()
+	if answer.is_empty():
+		return
+
+	if not is_final:
+		increment_day()
+		return
+
+	# OpenAI GPT via OpenClaw: Both paths must settle the answer before Christmas listeners run.
+	final_guess = answer
+	day = CHRISTMAS_DAY
+	reach_christmas()
 
 
 func increment_day():
 	day += 1
-	if day == CHRISTMAS_DAY:
-		reach_christmas()
