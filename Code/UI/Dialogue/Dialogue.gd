@@ -39,6 +39,10 @@ func display_message(speaker: String, message: String) -> void:
 	conversation.add_text("%s: %s\n" % [speaker, message])
 
 
+func disable_guessing() -> void:
+	guess_button.disabled = true
+
+
 func _take_input() -> String:
 	player_input.grab_focus()
 	var text: String = player_input.text.strip_edges()
@@ -47,7 +51,11 @@ func _take_input() -> String:
 	return text
 
 
+# OpenAI GPT via OpenClaw: Preserve the chat draft when guessing is closed.
 func _guess() -> void:
+	if guess_button.disabled:
+		return
+
 	var guess: String = _take_input()
 	if guess.is_empty():
 		return

@@ -2,15 +2,43 @@ extends Node
 class_name Main
 
 const GIFT_BOX = preload("uid://dpq3lw5vghyyy")
+const GAME = preload("uid://b66n22ui7t121")
 
 @onready var gift_space: Node2D = $GiftSpace
+@onready var calendar: Calendar = $Calendar
+@onready var dialogue: Dialogue = $Dialogue
+@onready var game: Game = GAME.instantiate()
 
-# Called when the node enters the scene tree for the first time.
+
+# OpenAI GPT via OpenClaw: Route only guesses to Game so other actions stay free.
 func _ready() -> void:
+	_spawn_gift_box()
+	add_child(game)
+	dialogue.guess_submitted.connect(_submit_guess)
+	game.christmas_reached.connect(_on_christmas_reached)
+	_refresh_calendar()
+
+
+# Toasty: Place the box in GiftSpace so its position is independent of the HUD.
+func _spawn_gift_box() -> void:
 	var gift_box = GIFT_BOX.instantiate()
 	gift_box.position.x = 900
 	gift_box.position.y = 200
 	gift_space.add_child(gift_box)
+
+
+func _submit_guess(guess: String) -> void:
+	game.submit_guess(guess)
+	_refresh_calendar()
+
+
+func _refresh_calendar() -> void:
+	calendar.display_day(game.get_day(), game.get_guesses_remaining())
+
+
+func _on_christmas_reached() -> void:
+	dialogue.disable_guessing()
+	dialogue.display_message("Game", "Merry Christmas! Guessing is closed.")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
