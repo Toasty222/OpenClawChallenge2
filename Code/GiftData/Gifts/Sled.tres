@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_1f2qv")
 gift_name = "Sled"
-approved_hints = ["I spend most summers tucked away.", "The ride down is faster than the walk back up.", "Pull my rope uphill, then ride my runners through the snow."]
+aliases = Array[String](["sledge", "toboggan"])
+approved_hints = Array[String](["I spend most summers tucked away.", "The ride down is faster than the walk back up.", "Pull my rope uphill, then ride my runners through the snow."])

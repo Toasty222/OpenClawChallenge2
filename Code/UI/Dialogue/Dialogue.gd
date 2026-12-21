@@ -66,6 +66,10 @@ func end_round() -> void:
 	_lock_button(guess_button)
 	_lock_button(lock_in_guess_button)
 	disable_hints()
+
+
+# OpenAI GPT via OpenClaw: Keep Restart hidden until the player has opened the present.
+func show_restart() -> void:
 	restart_button.show()
 
 

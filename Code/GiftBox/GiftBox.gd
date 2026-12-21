@@ -9,6 +9,16 @@ func emit_shaken() -> void:
 	shaken.emit()
 
 
+signal open_requested
+
+func emit_open_requested() -> void:
+	open_requested.emit()
+
+
+enum State { WRAPPED, READY_TO_OPEN, OPENED }
+
+var state: State = State.WRAPPED
+
 @onready var sprite: Sprite2D = $Sprite
 
 
@@ -27,12 +37,30 @@ func _input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> voi
 		return
 
 	viewport.set_input_as_handled()
+	if state == State.READY_TO_OPEN:
+		emit_open_requested()
+		return
+
 	shake()
 
 
 func shake() -> void:
+	if state != State.WRAPPED:
+		return
+
 	if sprite.modulate == Color.WHITE:
 		sprite.modulate = Color.SKY_BLUE
 	else:
 		sprite.modulate = Color.WHITE
 	emit_shaken()
+
+
+func prepare_to_open() -> void:
+	state = State.READY_TO_OPEN
+
+
+# OpenAI GPT via OpenClaw: Make the opened box distinct and stop picking up further clicks.
+func show_opened() -> void:
+	state = State.OPENED
+	input_pickable = false
+	sprite.modulate = Color.GOLD

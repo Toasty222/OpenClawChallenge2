@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_6anl8")
 gift_name = "Bicycle"
-approved_hints = ["I can take you farther than you might walk.", "I wobble when you go too slowly.", "Push my pedals to set two wheels spinning."]
+aliases = Array[String](["bike"])
+approved_hints = Array[String](["I can take you farther than you might walk.", "I wobble when you go too slowly.", "Push my pedals to set two wheels spinning."])

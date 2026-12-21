@@ -9,6 +9,17 @@ func reach_christmas():
 	christmas_reached.emit()
 
 
+signal gift_revealed(gift_name: String, guess: String, correct: bool)
+
+# OpenAI GPT via OpenClaw: Score only on opening and guard against a second reveal during the signal.
+func reveal_gift() -> void:
+	if day != CHRISTMAS_DAY or revealed:
+		return
+
+	revealed = true
+	gift_revealed.emit(gift.gift_name, final_guess, _is_final_guess_correct())
+
+
 const CHRISTMAS_DAY: int = 25
 const GIFTS: Array[GiftData] = [
 	preload("res://GiftData/Gifts/Bicycle.tres"),
@@ -18,6 +29,7 @@ const GIFTS: Array[GiftData] = [
 
 var day: int = 20
 var final_guess: String = ""
+var revealed: bool = false
 
 # OpenAI GPT via OpenClaw: Keep progress on this round so shared gift clues stay intact on restart.
 var gift: GiftData = GIFTS.pick_random()
@@ -77,3 +89,21 @@ func _accept_guess(guess: String, is_final: bool) -> void:
 
 func increment_day():
 	day += 1
+
+
+func _is_final_guess_correct() -> bool:
+	if _matches_answer(gift.gift_name):
+		return true
+
+	for alias: String in gift.aliases:
+		if _matches_answer(alias):
+			return true
+	return false
+
+
+func _matches_answer(candidate: String) -> bool:
+	var answer: String = candidate.strip_edges()
+	if answer.is_empty():
+		return false
+
+	return final_guess.nocasecmp_to(answer) == 0

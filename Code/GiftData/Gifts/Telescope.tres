@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_fsoua")
 gift_name = "Telescope"
-approved_hints = ["I do my best work after dark.", "I bring faraway things into focus.", "Look through my eyepiece to count craters on the Moon."]
+aliases = Array[String](["spyglass"])
+approved_hints = Array[String](["I do my best work after dark.", "I bring faraway things into focus.", "Look through my eyepiece to count craters on the Moon."])
