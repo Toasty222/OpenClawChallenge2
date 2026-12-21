@@ -32,7 +32,10 @@ func get_guesses_remaining() -> int:
 
 
 func has_hint() -> bool:
-	return day < CHRISTMAS_DAY and hint_index < gift.approved_hints.size()
+	var before_christmas: bool = day < CHRISTMAS_DAY
+	var hints_remaining: bool = hint_index < gift.approved_hints.size()
+
+	return before_christmas and hints_remaining
 
 
 func take_hint() -> String:
