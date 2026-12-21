@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dcn3b8q4ngjao"]
 
-[ext_resource type="Script" path="res://UI/Dialogue/Dialogue.gd" id="1_3i2tj"]
+[ext_resource type="Script" uid="uid://d1ug774v1tban" path="res://UI/Dialogue/Dialogue.gd" id="1_3i2tj"]
 
 [node name="Dialogue" type="PanelContainer"]
 anchor_left = 0.5
@@ -54,3 +54,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "Hint"
+
+[node name="Restart" type="Button" parent="VBox/Actions"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Restart"

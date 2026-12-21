@@ -15,6 +15,8 @@ func _ready() -> void:
 	_spawn_gift_box()
 	add_child(game)
 	dialogue.guess_submitted.connect(_submit_guess)
+	# OpenAI GPT via OpenClaw: Finish processing the click before replacing Main.
+	dialogue.restart_requested.connect(_restart_round, CONNECT_DEFERRED)
 	game.christmas_reached.connect(_on_christmas_reached)
 	_refresh_calendar()
 
@@ -37,8 +39,14 @@ func _refresh_calendar() -> void:
 
 
 func _on_christmas_reached() -> void:
-	dialogue.disable_guessing()
+	dialogue.end_round()
 	dialogue.display_message("Game", "Merry Christmas! Guessing is closed.")
+
+
+func _restart_round() -> void:
+	var error: Error = get_tree().reload_current_scene()
+	if error != OK:
+		push_error("Could not restart the round: %s" % error_string(error))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

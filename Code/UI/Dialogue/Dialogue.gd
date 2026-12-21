@@ -19,11 +19,21 @@ func emit_hint_requested() -> void:
 	hint_requested.emit()
 
 
+signal restart_requested
+
+func emit_restart_requested() -> void:
+	if not restart_button.is_visible_in_tree():
+		return
+
+	restart_requested.emit()
+
+
 @onready var conversation: RichTextLabel = $VBox/Conversation
 @onready var player_input: LineEdit = $VBox/PlayerInput
 @onready var guess_button: Button = $VBox/Actions/Guess
 @onready var chat_button: Button = $VBox/Actions/Chat
 @onready var hint_button: Button = $VBox/Actions/Hint
+@onready var restart_button: Button = $VBox/Actions/Restart
 
 
 func _ready() -> void:
@@ -31,6 +41,7 @@ func _ready() -> void:
 	guess_button.pressed.connect(_guess)
 	chat_button.pressed.connect(_chat)
 	hint_button.pressed.connect(_hint)
+	restart_button.pressed.connect(emit_restart_requested)
 	player_input.grab_focus()
 
 
@@ -39,8 +50,12 @@ func display_message(speaker: String, message: String) -> void:
 	conversation.add_text("%s: %s\n" % [speaker, message])
 
 
-func disable_guessing() -> void:
-	guess_button.disabled = true
+# OpenAI GPT via OpenClaw: Locked buttons must not steal typing focus from Chat.
+func end_round() -> void:
+	for button: Button in [guess_button, hint_button]:
+		button.disabled = true
+		button.focus_mode = Control.FOCUS_NONE
+	restart_button.show()
 
 
 func _take_input() -> String:
@@ -74,6 +89,9 @@ func _chat() -> void:
 
 
 func _hint() -> void:
+	if hint_button.disabled:
+		return
+
 	player_input.grab_focus()
 	display_message("You", "Requested a hint")
 	emit_hint_requested()
