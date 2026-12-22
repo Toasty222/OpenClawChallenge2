@@ -10,13 +10,22 @@ enum State {
 
 const GIFT_BOX = preload("uid://dpq3lw5vghyyy")
 const GAME = preload("uid://b66n22ui7t121")
+const CHAT_ADAPTER = preload("res://ChatAdapter/ChatAdapter.gd")
+
+const CHAT_LABELS: Dictionary = {
+	"luna": "Molty (Luna)",
+	"local": "Molty (local)",
+	"fallback": "Molty (offline)",
+}
 
 var current_state: State = State.GUESSING
+var last_clue: String = ""
 
 @onready var gift_space: Node2D = $GiftSpace
 @onready var calendar: Calendar = $Calendar
 @onready var dialogue: Dialogue = $Dialogue
 @onready var game: Game = GAME.instantiate()
+@onready var chat_adapter: CHAT_ADAPTER = CHAT_ADAPTER.new()
 @onready var gift_box: GiftBox = GIFT_BOX.instantiate()
 
 
@@ -24,6 +33,9 @@ var current_state: State = State.GUESSING
 func _ready() -> void:
 	_spawn_gift_box()
 	add_child(game)
+	add_child(chat_adapter)
+	chat_adapter.reply_received.connect(_on_chat_reply)
+	dialogue.message_submitted.connect(_send_chat)
 	dialogue.guess_submitted.connect(_submit_guess)
 	dialogue.guess_locked_in.connect(_lock_in_guess)
 	dialogue.hint_requested.connect(_show_hint)
@@ -79,6 +91,23 @@ func _show_hint() -> void:
 	var hint: String = game.take_hint()
 	if not hint.is_empty():
 		dialogue.display_message("Hint", hint)
+		last_clue = hint
+	_finish_answering()
+
+
+# OpenAI GPT via OpenClaw: Christmas chat stays in Dialogue; only guessing turns contact the bridge.
+func _send_chat(message: String) -> void:
+	if not _start_answering():
+		return
+
+	chat_adapter.send_message(message, last_clue)
+
+
+func _on_chat_reply(source: String, text: String) -> void:
+	if current_state != State.ANSWERING:
+		return
+
+	dialogue.display_message(CHAT_LABELS[source], text)
 	_finish_answering()
 
 
@@ -109,6 +138,7 @@ func _on_christmas_reached() -> void:
 		return
 
 	current_state = State.CHRISTMAS
+	chat_adapter.cancel()
 	_refresh_actions()
 	gift_box.prepare_to_open()
 	dialogue.display_message("Game", "Merry Christmas! Click your present to open it.")
