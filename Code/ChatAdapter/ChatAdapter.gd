@@ -3,7 +3,7 @@ class_name ChatAdapter
 
 const ENDPOINT: String = "http://127.0.0.1:18473/chat"
 const HEADERS: PackedStringArray = ["Content-Type: application/json", "X-Dont-Peek: 1"]
-const DEADLINE_MS: int = 3000
+const DEADLINE_MS: int = 5000
 const OFFLINE_TEXT: String = "I'm offline. You can still ask for hints or make a guess."
 
 signal reply_received(source: String, text: String)
