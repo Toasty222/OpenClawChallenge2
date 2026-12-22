@@ -12,9 +12,11 @@ const GIFT_BOX = preload("uid://dpq3lw5vghyyy")
 const GAME = preload("uid://b66n22ui7t121")
 const CHAT_ADAPTER = preload("res://ChatAdapter/ChatAdapter.gd")
 
+# OpenAI GPT via OpenClaw: Distinguish scripted replies from model responses in the chat history.
 const CHAT_LABELS: Dictionary = {
 	"luna": "Molty (Luna)",
-	"local": "Molty (local)",
+	"qwen": "Molty (Qwen)",
+	"local": "Molty (scripted)",
 	"fallback": "Molty (offline)",
 }
 

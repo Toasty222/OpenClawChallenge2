@@ -4,7 +4,7 @@ class_name ChatAdapter
 const ENDPOINT: String = "http://127.0.0.1:18473/chat"
 const HEADERS: PackedStringArray = ["Content-Type: application/json", "X-Dont-Peek: 1"]
 const DEADLINE_MS: int = 5000
-const OFFLINE_TEXT: String = "I'm offline. You can still ask for hints or make a guess."
+const OFFLINE_TEXT: String = "My lips are sealed! Give the present a shake or take a guess."
 
 signal reply_received(source: String, text: String)
 
@@ -83,7 +83,7 @@ func _valid_reply(data: Variant) -> bool:
 		return false
 	if not data.get("source") is String or not data.get("text") is String:
 		return false
-	if data.source not in ["luna", "local", "fallback"]:
+	if data.source not in ["luna", "qwen", "local", "fallback"]:
 		return false
 
 	var text: String = data.text
