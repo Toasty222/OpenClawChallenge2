@@ -11,6 +11,7 @@ enum State {
 const GIFT_BOX = preload("uid://dpq3lw5vghyyy")
 const GAME = preload("uid://b66n22ui7t121")
 const CHAT_ADAPTER = preload("res://ChatAdapter/ChatAdapter.gd")
+const SECURITY_DEMO = preload("res://UI/SecurityDemo/SecurityDemo.tscn")
 
 # OpenAI GPT via OpenClaw: Distinguish scripted replies from model responses in the chat history.
 const CHAT_LABELS: Dictionary = {
@@ -29,6 +30,7 @@ var last_clue: String = ""
 @onready var game: Game = GAME.instantiate()
 @onready var chat_adapter: CHAT_ADAPTER = CHAT_ADAPTER.new()
 @onready var gift_box: GiftBox = GIFT_BOX.instantiate()
+@onready var security_demo: Control = SECURITY_DEMO.instantiate()
 
 
 # OpenAI GPT via OpenClaw: Route only guesses to Game so other actions stay free.
@@ -36,6 +38,8 @@ func _ready() -> void:
 	_spawn_gift_box()
 	add_child(game)
 	add_child(chat_adapter)
+	add_child(security_demo)
+	security_demo.demo_toggled.connect(_on_demo_toggled)
 	chat_adapter.reply_received.connect(_on_chat_reply)
 	dialogue.message_submitted.connect(_send_chat)
 	dialogue.guess_submitted.connect(_submit_guess)
@@ -48,6 +52,15 @@ func _ready() -> void:
 	game.gift_revealed.connect(_on_gift_revealed)
 	_refresh_actions()
 	_refresh_calendar()
+
+
+# OpenAI GPT via OpenClaw: Hide the game rather than reloading it so Back preserves the round and draft.
+func _on_demo_toggled(is_open: bool) -> void:
+	gift_space.visible = not is_open
+	calendar.visible = not is_open
+	dialogue.visible = not is_open
+	if not is_open:
+		dialogue.player_input.grab_focus()
 
 
 # Toasty: Place the box in GiftSpace so its position is independent of the HUD.
