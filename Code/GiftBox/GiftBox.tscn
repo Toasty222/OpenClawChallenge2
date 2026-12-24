@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://dpq3lw5vghyyy"]
 
 [ext_resource type="Script" uid="uid://c8vhvur2x87h0" path="res://GiftBox/GiftBox.gd" id="2_6l7ba"]
-[ext_resource type="Texture2D" uid="uid://bag6ibr4yb1i" path="res://GiftBox/Square.svg" id="2_ajwt5"]
+[ext_resource type="Texture2D" uid="uid://crtdk7duegkrv" path="res://GiftBox/Present.svg" id="2_ajwt5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6l7ba"]
 size = Vector2(128, 128)
@@ -13,4 +13,5 @@ script = ExtResource("2_6l7ba")
 shape = SubResource("RectangleShape2D_6l7ba")
 
 [node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.44, 0.44)
 texture = ExtResource("2_ajwt5")

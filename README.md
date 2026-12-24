@@ -12,7 +12,7 @@ That is why fallback options are baked into the design. Hardware should not be a
 
 Open `Code/project.godot` in Redot 26.3 and press **F5**. You don’t need Python, a model, or a server to play. This prototype uses a mouse and keyboard.
 
-1. Start on December 20. Click the square present to shake it, ask for a **Hint**, or type a message and press **Enter** to **Chat**. All three are free.
+1. Start on December 20. Click the wrapped present to shake it, ask for a **Hint**, or type a message and press **Enter** to **Chat**. All three are free.
 2. Type an answer and click **Guess** to move ahead one day. Your fifth guess is final. Already figured it out? **Lock In Guess** skips straight to Christmas.
 3. Click the present on Christmas morning to unwrap it. Only your final answer counts. Click **Restart** to play again.
 

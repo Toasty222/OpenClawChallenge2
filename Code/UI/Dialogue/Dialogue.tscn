@@ -7,10 +7,11 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -320.0
+offset_left = -352.0
 offset_top = -304.0
-offset_right = 320.0
+offset_right = 352.0
 offset_bottom = -24.0
+theme_type_variation = &"HudPanel"
 script = ExtResource("1_3i2tj")
 
 [node name="VBox" type="VBoxContainer" parent="."]
@@ -22,6 +23,14 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 18
 scroll_following = true
+
+[node name="Prompt" type="Label" parent="VBox/Conversation"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "Click the present to shake it, or ask for a hint."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayerInput" type="LineEdit" parent="VBox"]
 custom_minimum_size = Vector2(0, 40)
@@ -38,6 +47,7 @@ theme_override_constants/separation = 8
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"Primary"
 theme_override_font_sizes/font_size = 18
 text = "Guess"
 
@@ -45,6 +55,7 @@ text = "Guess"
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"Secondary"
 theme_override_font_sizes/font_size = 18
 text = "Lock In Guess"
 
@@ -67,5 +78,11 @@ visible = false
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"Primary"
 theme_override_font_sizes/font_size = 18
 text = "Restart"
+
+[node name="Heading" type="Label" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Chat with Molty"

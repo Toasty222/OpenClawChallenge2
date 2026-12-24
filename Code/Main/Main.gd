@@ -12,6 +12,8 @@ const GIFT_BOX = preload("uid://dpq3lw5vghyyy")
 const GAME = preload("uid://b66n22ui7t121")
 const CHAT_ADAPTER = preload("res://ChatAdapter/ChatAdapter.gd")
 const SECURITY_DEMO = preload("res://UI/SecurityDemo/SecurityDemo.tscn")
+const WINTER_THEME = preload("res://UI/WinterTheme/WinterTheme.gd")
+const WINTER = preload("res://Main/Winter.svg")
 
 # OpenAI GPT via OpenClaw: Distinguish scripted replies from model responses in the chat history.
 const CHAT_LABELS: Dictionary = {
@@ -35,6 +37,7 @@ var last_clue: String = ""
 
 # OpenAI GPT via OpenClaw: Route only guesses to Game so other actions stay free.
 func _ready() -> void:
+	_set_winter_scene()
 	_spawn_gift_box()
 	add_child(game)
 	add_child(chat_adapter)
@@ -63,10 +66,42 @@ func _on_demo_toggled(is_open: bool) -> void:
 		dialogue.player_input.grab_focus()
 
 
+# OpenAI GPT via OpenClaw: Share the winter palette without overriding the layout saved in each UI scene.
+func _set_winter_scene() -> void:
+	var winter_theme: Theme = WINTER_THEME.new()
+	calendar.theme = winter_theme
+	dialogue.theme = winter_theme
+	security_demo.theme = winter_theme
+
+	var backdrop := TextureRect.new()
+	backdrop.name = "Winter"
+	backdrop.texture = WINTER
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.z_index = -1
+	add_child(backdrop)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_add_title(winter_theme)
+
+
+func _add_title(winter_theme: Theme) -> void:
+	var title := Label.new()
+	title.name = "Title"
+	title.theme = winter_theme
+	title.theme_type_variation = "GameTitle"
+	title.text = "Don’t Peek!"
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.position = Vector2(326, 23)
+	title.size = Vector2(500, 86)
+	add_child(title)
+
+
 # Toasty: Place the box in GiftSpace so its position is independent of the HUD.
+# OpenAI GPT via OpenClaw: Center the present over the painted snow shadow.
 func _spawn_gift_box() -> void:
-	gift_box.position.x = 900
-	gift_box.position.y = 200
+	gift_box.position = Vector2(576, 210)
 	gift_space.add_child(gift_box)
 
 
@@ -115,6 +150,7 @@ func _send_chat(message: String) -> void:
 	if not _start_answering():
 		return
 
+	dialogue.set_chat_pending(true)
 	chat_adapter.send_message(message, last_clue)
 
 
@@ -122,6 +158,7 @@ func _on_chat_reply(source: String, text: String) -> void:
 	if current_state != State.ANSWERING:
 		return
 
+	dialogue.set_chat_pending(false)
 	dialogue.display_message(CHAT_LABELS[source], text)
 	_finish_answering()
 
@@ -154,6 +191,7 @@ func _on_christmas_reached() -> void:
 
 	current_state = State.CHRISTMAS
 	chat_adapter.cancel()
+	dialogue.set_chat_pending(false)
 	_refresh_actions()
 	gift_box.prepare_to_open()
 	dialogue.display_message("Game", "Merry Christmas! Click your present to open it.")

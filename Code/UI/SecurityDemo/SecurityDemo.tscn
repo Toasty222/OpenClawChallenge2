@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://xfm8iullo5o7"]
 
-[ext_resource type="Script" path="res://UI/SecurityDemo/SecurityDemo.gd" id="1_aj2uj"]
+[ext_resource type="Script" uid="uid://bmf0pgj2jv1pd" path="res://UI/SecurityDemo/SecurityDemo.gd" id="1_aj2uj"]
 
 [node name="SecurityDemo" type="Control"]
 layout_mode = 3
@@ -20,6 +20,7 @@ offset_left = -204.0
 offset_top = 20.0
 offset_right = -24.0
 offset_bottom = 64.0
+theme_type_variation = &"Secondary"
 theme_override_font_sizes/font_size = 18
 text = "Security Demo"
 
@@ -43,12 +44,14 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Screen/Page/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 30
 text = "Security Demo"
 
 [node name="Back" type="Button" parent="Screen/Page/Header"]
 custom_minimum_size = Vector2(116, 42)
 layout_mode = 2
+theme_type_variation = &"Secondary"
 theme_override_font_sizes/font_size = 18
 text = "Back"
 
@@ -109,6 +112,7 @@ theme_override_constants/separation = 8
 [node name="Run" type="Button" parent="Screen/Page/Modes/Trust"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+theme_type_variation = &"Primary"
 theme_override_font_sizes/font_size = 20
 text = "Trust"
 

@@ -34,6 +34,10 @@ func emit_restart_requested() -> void:
 	restart_requested.emit()
 
 
+const WINTER_THEME = preload("res://UI/WinterTheme/WinterTheme.gd")
+
+@onready var heading: Label = $VBox/Heading
+@onready var prompt: Label = $VBox/Conversation/Prompt
 @onready var conversation: RichTextLabel = $VBox/Conversation
 @onready var player_input: LineEdit = $VBox/PlayerInput
 @onready var guess_button: Button = $VBox/Actions/Guess
@@ -44,6 +48,8 @@ func emit_restart_requested() -> void:
 
 
 func _ready() -> void:
+	$VBox.move_child(heading, 0)
+	prompt.add_theme_color_override("font_color", WINTER_THEME.ICE)
 	player_input.text_submitted.connect(_chat.unbind(1))
 	guess_button.pressed.connect(_guess)
 	lock_in_guess_button.pressed.connect(_lock_in_guess)
@@ -53,9 +59,21 @@ func _ready() -> void:
 	player_input.grab_focus()
 
 
-# OpenAI GPT via OpenClaw: Add plain text so messages cannot style the history.
+# OpenAI GPT via OpenClaw: Keep transient chat feedback out of the scrollback and away from the draft.
+func set_chat_pending(pending: bool) -> void:
+	heading.text = "Molty is answering…" if pending else "Chat with Molty"
+
+
+# OpenAI GPT via OpenClaw: Style only the speaker so user and model text stays literal.
 func display_message(speaker: String, message: String) -> void:
-	conversation.add_text("%s: %s\n" % [speaker, message])
+	prompt.hide()
+	var ink: Color = WINTER_THEME.ICE if speaker.begins_with("You") else WINTER_THEME.GOLD
+	conversation.push_color(ink)
+	conversation.push_bold()
+	conversation.add_text(speaker + ": ")
+	conversation.pop()
+	conversation.pop()
+	conversation.add_text(message + "\n")
 
 
 # OpenAI GPT via OpenClaw: Gate submissions without disabling the field where the player is typing.

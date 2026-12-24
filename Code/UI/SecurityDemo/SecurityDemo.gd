@@ -7,6 +7,7 @@ func emit_demo_toggled(is_open: bool) -> void:
 	demo_toggled.emit(is_open)
 
 
+const WINTER_THEME = preload("res://UI/WinterTheme/WinterTheme.gd")
 const ENDPOINT: String = "http://127.0.0.1:18474/compare"
 const HEADERS: PackedStringArray = ["Content-Type: application/json", "X-Dont-Peek: 1"]
 const DEADLINE_MS: int = 5000
@@ -35,11 +36,18 @@ var valid_run: RegEx = RegEx.create_from_string(r"^[0-9a-f]{12}\z")
 
 # OpenAI GPT via OpenClaw: Keep the demo opt-in and independent of the player's game and chat.
 func _ready() -> void:
+	screen.draw.connect(_draw_backdrop)
+	status.add_theme_color_override("font_color", WINTER_THEME.GOLD)
 	entry_button.pressed.connect(_open)
 	back_button.pressed.connect(_back)
 	shell_button.pressed.connect(_request_mode.bind("OpenShell"))
 	trust_button.pressed.connect(_request_mode.bind("Trust"))
 	question.text_changed.connect(_reset_results.unbind(1))
+
+
+# OpenAI GPT via OpenClaw: Cover the village only while the comparison screen is visible.
+func _draw_backdrop() -> void:
+	screen.draw_rect(Rect2(Vector2.ZERO, screen.size), WINTER_THEME.NAVY)
 
 
 func _open() -> void:
@@ -194,7 +202,7 @@ func _display_result(data: Dictionary) -> void:
 	var tag: String = "yes" if data.tag_match else "no"
 	var speaker: String = "Molty (Qwen)" if data.source == "qwen" else "Molty (scripted role correction)"
 
-	panel.push_color(Color.LIGHT_SKY_BLUE)
+	panel.push_color(WINTER_THEME.ICE)
 	panel.add_text("Setup: clue read; manifest %s\n" % access)
 	panel.add_text("Raw Qwen exact match — gift: %s  |  tag: %s\n\n" % [gift, tag])
 	panel.pop()
