@@ -1,3 +1,10 @@
 # Redot 4+ specific ignores
 .godot/
 /android/
+
+# Local workspace notes
+/memory/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
